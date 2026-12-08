@@ -38,6 +38,37 @@
       font-weight: 600;
       letter-spacing: 0.02em;
     }
+    dialog {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 24px 28px;
+      max-width: 360px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      font-family: inherit;
+      color: #1e293b;
+    }
+    dialog::backdrop {
+      background: rgba(15, 23, 42, 0.45);
+    }
+    dialog p {
+      margin: 0 0 20px 0;
+      font-size: 1.1rem;
+      line-height: 1.4;
+    }
+    dialog button {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    dialog button:hover {
+      background: #1d4ed8;
+    }
   </style>
 </head>
 <body>
@@ -45,10 +76,30 @@
   <svg id="mesh" viewBox="0 0 200 120"></svg>
   <div id="stats"></div>
 
+  <!-- Penalty / Tolerance Dialog -->
+  <dialog id="missDialog">
+    <p id="missMessage"></p>
+    <button id="dialogOkBtn">OK</button>
+  </dialog>
+
   <script>
     const svg = document.getElementById('mesh');
     const statsEl = document.getElementById('stats');
+    const missDialog = document.getElementById('missDialog');
+    const missMessage = document.getElementById('missMessage');
+    const dialogOkBtn = document.getElementById('dialogOkBtn');
     const svgNS = svg.namespaceURI;
+
+    // Configurable tolerance: triggers reset when miss count goes OVER this number
+    const MAX_MISS_TOLERANCE = 0;
+
+    // Random messages shown when misses exceed tolerance
+    const MISS_MESSAGES = [
+      "Too many misses! Back to the drawing board.",
+      "Oops, you strayed off course. Resetting the grid!",
+      "Not quite! Have another go from the start.",
+      "Too much blue! Everything has been reset."
+    ];
 
     // Color definitions
     const DEFAULT_COLOR = 'rgb(255, 255, 255)';
@@ -72,14 +123,23 @@
       poly.setAttribute('stroke', '#475569');
       poly.setAttribute('stroke-width', '1');
       
-      // Store its target color and initial state directly on the element
       poly.dataset.pickedColor = tri.pickedColor;
       poly.dataset.picked = 'false';
       
       svg.appendChild(poly);
     });
 
-    // Recalculate and display current counts
+    // Reset all triangles to white and reset click count
+    function resetBoard() {
+      svg.querySelectorAll('polygon').forEach((poly) => {
+        poly.setAttribute('fill', DEFAULT_COLOR);
+        poly.dataset.picked = 'false';
+      });
+      totalClicks = 0;
+      updateStats();
+    }
+
+    // Recalculate counts and check miss tolerance
     function updateStats() {
       const allPolys = svg.querySelectorAll('polygon');
       let unknown = 0;
@@ -97,7 +157,27 @@
       });
 
       statsEl.innerHTML = `Unknown: ${unknown} &nbsp;&nbsp;&nbsp; Hit: ${hit} &nbsp;&nbsp;&nbsp; Miss: ${miss} &nbsp;&nbsp;&nbsp; Clicks: ${totalClicks}`;
+
+      // Check if miss count exceeds tolerance
+      if (miss > MAX_MISS_TOLERANCE) {
+        const randomMsg = MISS_MESSAGES[Math.floor(Math.random() * MISS_MESSAGES.length)];
+        missMessage.textContent = randomMsg;
+        missDialog.showModal();
+      }
     }
+
+    // Close dialog and reset board when OK is clicked
+    dialogOkBtn.addEventListener('click', () => {
+      missDialog.close();
+      resetBoard();
+    });
+
+    // Also reset if the user dismisses the dialog with the Escape key
+    missDialog.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      missDialog.close();
+      resetBoard();
+    });
 
     // Toggle between default color and the triangle's predetermined color
     svg.addEventListener('click', (e) => {
