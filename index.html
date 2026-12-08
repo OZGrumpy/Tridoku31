@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tridoku 31 - Mesh Puzzle</title>
+  <title>Triangle Puzzle</title>
   <style>
     body {
       font-family: system-ui, sans-serif;
@@ -60,7 +60,7 @@
 
     // Toggle color when a triangle is clicked
     svg.addEventListener('click', (e) => {
-      if (e.target.tagName === 'polygon') {
+      if (e.target.tagName.toLowerCase() === 'polygon') {
         const isSelected = e.target.getAttribute('fill') === '#f43f5e';
         e.target.setAttribute('fill', isSelected ? '#cbd5e1' : '#f43f5e');
       }
