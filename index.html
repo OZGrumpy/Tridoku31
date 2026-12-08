@@ -6,7 +6,7 @@
   <title>Triangle Puzzle</title>
   <style>
     body {
-      font-family: system-ui, sans-serif;
+      font-family: Calibri, Arial, Helvetica, sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -14,6 +14,7 @@
       min-height: 100vh;
       margin: 0;
       background: #f8fafc;
+      color: #1e293b;
     }
     svg {
       width: 90%;
@@ -31,18 +32,26 @@
     polygon:hover {
       opacity: 0.88;
     }
+    #stats {
+      margin-top: 16px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
   </style>
 </head>
 <body>
 
   <svg id="mesh" viewBox="0 0 200 120"></svg>
+  <div id="stats"></div>
 
   <script>
     const svg = document.getElementById('mesh');
+    const statsEl = document.getElementById('stats');
     const svgNS = svg.namespaceURI;
 
     // Color definitions
-    const DEFAULT_COLOR = 'rgb(256, 256, 256)';
+    const DEFAULT_COLOR = 'rgb(255, 255, 255)';
     const GREEN = 'rgb(40, 160, 40)';
     const BLUE = 'rgb(50, 170, 200)';
 
@@ -52,6 +61,8 @@
       { points: [[60, 10], [160, 10], [110, 110]], pickedColor: BLUE },
       { points: [[110, 110], [160, 10], [190, 110]], pickedColor: GREEN }
     ];
+
+    let totalClicks = 0;
 
     // Build the SVG polygons
     triangles.forEach((tri) => {
@@ -68,11 +79,33 @@
       svg.appendChild(poly);
     });
 
-    // Toggle between default grey and the triangle's predetermined color
+    // Recalculate and display current counts
+    function updateStats() {
+      const allPolys = svg.querySelectorAll('polygon');
+      let unknown = 0;
+      let hit = 0;
+      let miss = 0;
+
+      allPolys.forEach((poly) => {
+        if (poly.dataset.picked === 'false') {
+          unknown++;
+        } else if (poly.dataset.pickedColor === GREEN) {
+          hit++;
+        } else if (poly.dataset.pickedColor === BLUE) {
+          miss++;
+        }
+      });
+
+      statsEl.innerHTML = `Unknown: ${unknown} &nbsp;&nbsp;&nbsp; Hit: ${hit} &nbsp;&nbsp;&nbsp; Miss: ${miss} &nbsp;&nbsp;&nbsp; Clicks: ${totalClicks}`;
+    }
+
+    // Toggle between default color and the triangle's predetermined color
     svg.addEventListener('click', (e) => {
       if (e.target.tagName.toLowerCase() === 'polygon') {
         const poly = e.target;
         const isPicked = poly.dataset.picked === 'true';
+
+        totalClicks++;
 
         if (isPicked) {
           poly.setAttribute('fill', DEFAULT_COLOR);
@@ -81,8 +114,13 @@
           poly.setAttribute('fill', poly.dataset.pickedColor);
           poly.dataset.picked = 'true';
         }
+
+        updateStats();
       }
     });
+
+    // Initialize counts on load
+    updateStats();
   </script>
 
 </body>
