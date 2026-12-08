@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tridoku 31 - Mesh Puzzle</title>
+  <title>Triangle Puzzle</title>
   <style>
     body {
       font-family: system-ui, sans-serif;
@@ -29,7 +29,7 @@
       transition: fill 0.15s ease;
     }
     polygon:hover {
-      opacity: 0.85;
+      opacity: 0.88;
     }
   </style>
 </head>
@@ -41,28 +41,46 @@
     const svg = document.getElementById('mesh');
     const svgNS = svg.namespaceURI;
 
-    // Array of triangles: [ [x1,y1], [x2,y2], [x3,y3] ]
+    // Color definitions
+    const DEFAULT_COLOR = 'rgb(180, 180, 180)';
+    const GREEN = 'rgb(40, 160, 40)';
+    const PALE_BLUE = 'rgb(50, 170, 200)';
+
+    // Each triangle defines its coordinate triple and its predetermined picked color
     const triangles = [
-      [[10, 110], [60, 10], [110, 110]],
-      [[60, 10], [160, 10], [110, 110]],
-      [[110, 110], [160, 10], [190, 110]]
+      { points: [[10, 110], [60, 10], [110, 110]], pickedColor: GREEN },
+      { points: [[60, 10], [160, 10], [110, 110]], pickedColor: PALE_BLUE },
+      { points: [[110, 110], [160, 10], [190, 110]], pickedColor: GREEN }
     ];
 
-    // Create each triangle polygon
+    // Build the SVG polygons
     triangles.forEach((tri) => {
       const poly = document.createElementNS(svgNS, 'polygon');
-      poly.setAttribute('points', tri.map(p => p.join(',')).join(' '));
-      poly.setAttribute('fill', '#cbd5e1');
+      poly.setAttribute('points', tri.points.map(p => p.join(',')).join(' '));
+      poly.setAttribute('fill', DEFAULT_COLOR);
       poly.setAttribute('stroke', '#475569');
       poly.setAttribute('stroke-width', '1');
+      
+      // Store its target color and initial state directly on the element
+      poly.dataset.pickedColor = tri.pickedColor;
+      poly.dataset.picked = 'false';
+      
       svg.appendChild(poly);
     });
 
-    // Toggle color when a triangle is clicked
+    // Toggle between default grey and the triangle's predetermined color
     svg.addEventListener('click', (e) => {
       if (e.target.tagName.toLowerCase() === 'polygon') {
-        const isSelected = e.target.getAttribute('fill') === '#f43f5e';
-        e.target.setAttribute('fill', isSelected ? '#cbd5e1' : '#f43f5e');
+        const poly = e.target;
+        const isPicked = poly.dataset.picked === 'true';
+
+        if (isPicked) {
+          poly.setAttribute('fill', DEFAULT_COLOR);
+          poly.dataset.picked = 'false';
+        } else {
+          poly.setAttribute('fill', poly.dataset.pickedColor);
+          poly.dataset.picked = 'true';
+        }
       }
     });
   </script>
