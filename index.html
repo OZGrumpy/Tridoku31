@@ -109,7 +109,7 @@
     const dialogOkBtn = document.getElementById('dialogOkBtn');
     const svgNS = svg.namespaceURI;
 
-    // Configurable tolerance: triggers reset when miss count goes OVER this number
+    // Configurable tolerance: triggers when miss count goes OVER this number
     const MAX_MISS_TOLERANCE = 10;
 
     // Random messages shown when misses exceed tolerance
@@ -142,6 +142,7 @@
     }
 
     let totalClicks = 0;
+    let missToleranceHandled = false;
 
     // Build the SVG polygons
     triangles.forEach((tri) => {
@@ -157,6 +158,23 @@
       svg.appendChild(poly);
     });
 
+    // Clear the first 10 picked polygons that are currently GREEN.
+    function clearFirst10PickedGreenPolygons() {
+      let cleared = 0;
+
+      svg.querySelectorAll('polygon').forEach((poly) => {
+        if (
+          cleared < 10 &&
+          poly.dataset.picked === 'true' &&
+          poly.getAttribute('fill') === GREEN
+        ) {
+          poly.dataset.picked = 'false';
+          poly.setAttribute('fill', DEFAULT_COLOR);
+          cleared++;
+        }
+      });
+    }
+
     // Reset all triangles to white and reset click count
     function resetBoard() {
       svg.querySelectorAll('polygon').forEach((poly) => {
@@ -164,6 +182,7 @@
         poly.dataset.picked = 'false';
       });
       totalClicks = 0;
+      missToleranceHandled = false;
       updateStats();
     }
 
@@ -188,25 +207,28 @@
 
       statsEl.innerHTML = `Unknown: ${unknown} &nbsp;&nbsp;&nbsp; Hit: ${hit} &nbsp;&nbsp;&nbsp; Miss: ${miss} &nbsp;&nbsp;&nbsp; Clicks: ${totalClicks}`;
 
-      // Check if miss count exceeds tolerance
-      if (miss > MAX_MISS_TOLERANCE) {
+      // Handle exceeding the tolerance once, without resetting the board.
+      if (miss > MAX_MISS_TOLERANCE && !missToleranceHandled) {
+        missToleranceHandled = true;
+        clearFirst10PickedGreenPolygons();
+        // Refresh counts after clearing the picked green polygons.
+        updateStats();
+
         const randomMsg = MISS_MESSAGES[Math.floor(Math.random() * MISS_MESSAGES.length)];
         missMessage.textContent = randomMsg;
         missDialog.showModal();
       }
     }
 
-    // Close dialog and reset board when OK is clicked
+    // Close the dialog without resetting the board.
     dialogOkBtn.addEventListener('click', () => {
       missDialog.close();
-      resetBoard();
     });
 
-    // Also reset if the user dismisses the dialog with the Escape key
+    // Escape also dismisses the dialog without resetting the board.
     missDialog.addEventListener('cancel', (e) => {
       e.preventDefault();
       missDialog.close();
-      resetBoard();
     });
 
     // Toggle between default color and the triangle's predetermined color
