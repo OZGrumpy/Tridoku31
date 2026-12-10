@@ -98,11 +98,12 @@
       "Too many misses! Back to the drawing board.",
       "Oops, you strayed off course. Resetting the grid!",
       "Not quite! Have another go from the start.",
-      "Too much blue! Everything has been reset."
+      "Bad luck! Lets start again shall we."
     ];
 
     // Color definitions
     const DEFAULT_COLOR = 'rgb(255, 255, 255)';
+    const LGREEN = 'rgb(60, 180, 60)';
     const GREEN = 'rgb(40, 160, 40)';
     const BLUE = 'rgb(50, 170, 200)';
 
@@ -117,7 +118,7 @@
 
     const triangles = [
       { points: [[10, 10], [20, 10], [10, 20]], pickedColor: BLUE },
-      { points: [[20, 10], [10, 20], [20, 20]], pickedColor: GREEN },
+      { points: [[20, 10], [10, 20], [20, 20]], pickedColor: LGREEN },
       { points: [[20, 10], [30, 10], [20, 20]], pickedColor: BLUE },
       { points: [[30, 10], [20, 20], [30, 20]], pickedColor: GREEN },
       { points: [[30, 10], [40, 10], [30, 20]], pickedColor: BLUE },
