@@ -73,7 +73,7 @@
 </head>
 <body>
 
-  <svg id="mesh" viewBox="0 0 200 160"></svg>
+  <svg id="mesh" viewBox="0 0 300 200"></svg>
   <div id="stats"></div>
 
   <!-- Penalty / Tolerance Dialog -->
@@ -91,7 +91,7 @@
     const svgNS = svg.namespaceURI;
 
     // Configurable tolerance: triggers reset when miss count goes OVER this number
-    const MAX_MISS_TOLERANCE = 0;
+    const MAX_MISS_TOLERANCE = 10;
 
     // Random messages shown when misses exceed tolerance
     const MISS_MESSAGES = [
