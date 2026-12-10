@@ -213,7 +213,7 @@
       poly.setAttribute('points', tri.points.map(p => p.join(',')).join(' '));
       poly.setAttribute('fill', DEFAULT_COLOR);
       poly.setAttribute('stroke', '#475569');
-      poly.setAttribute('stroke-width', '0.5');
+      poly.setAttribute('stroke-width', '0.1');
       
       poly.dataset.pickedColor = tri.pickedColor;
       poly.dataset.picked = 'false';
@@ -242,6 +242,8 @@
         if (poly.dataset.picked === 'false') {
           unknown++;
         } else if (poly.dataset.pickedColor === GREEN) {
+          hit++;
+        } else if (poly.dataset.pickedColor === LGREEN) {
           hit++;
         } else if (poly.dataset.pickedColor === BLUE) {
           miss++;
