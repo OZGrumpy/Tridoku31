@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Triangle Puzzle</title>
+  <title>Puzzle - Tridoku #31</title>
   <style>
     body {
       font-family: Calibri, Arial, Helvetica, sans-serif;
@@ -149,7 +149,7 @@
       const poly = document.createElementNS(svgNS, 'polygon');
       poly.setAttribute('points', tri.points.map(p => p.join(',')).join(' '));
       poly.setAttribute('fill', DEFAULT_COLOR);
-      poly.setAttribute('stroke', '#475569');
+      poly.setAttribute('stroke', '#CCCCCC');   //#475569
       poly.setAttribute('stroke-width', '0.1');
 
       poly.dataset.pickedColor = tri.pickedColor;
