@@ -132,11 +132,15 @@
       for (let x = 10; x <= 30; x += 10) {
         triangles.push({
           points: [[x, y], [x + 10, y], [x, y + 10]],
-          pickedColor: BLUE
+          pickedColor: BLUE,
+          iRow: y/10,
+          iCol: x/10
         });
         triangles.push({
           points: [[x + 10, y], [x, y + 10], [x + 10, y + 10]],
-          pickedColor: (x === 10 && y === 10) ? LGREEN : GREEN
+          pickedColor: GREEN
+          iRow: y/10,
+          iCol: x/10
         });
       }
     }
@@ -207,9 +211,18 @@
 
       statsEl.innerHTML = `Unknown: ${unknown} &nbsp;&nbsp;&nbsp; Hit: ${hit} &nbsp;&nbsp;&nbsp; Miss: ${miss} &nbsp;&nbsp;&nbsp; Clicks: ${totalClicks}`;
 
+      // If number of misses > 100 then reset the whole board
+      if (miss >= 100) {
+        resetBoard();
+        // Refresh counts after clearing the picked green polygons.
+        updateStats();
+
+        missMessage.textContent = "100 misses clears the board, lets start again";
+        missDialog.showModal();
+      }
+
       // Handle exceeding the tolerance once, without resetting the board.
-      if (miss > MAX_MISS_TOLERANCE && !missToleranceHandled) {
-        missToleranceHandled = true;
+      if (miss mod MAX_MISS_TOLERANCE == 0) {
         clearFirst10PickedGreenPolygons();
         // Refresh counts after clearing the picked green polygons.
         updateStats();
