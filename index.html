@@ -146,7 +146,7 @@
     }
 
     let totalClicks = 0;
-    let missToleranceHandled = false;
+    let missToleranceHandled = true;
 
     // Build the SVG polygons
     triangles.forEach((tri) => {
@@ -222,7 +222,6 @@
         missDialog.showModal();
         
         resetBoard();
-        //updateStats();
       } else if (miss % MAX_MISS_TOLERANCE === 0 && !missToleranceHandled) {
         // Misses overtakes tolerance, clear 10 greens
         const randomMsg = MISS_MESSAGES[Math.floor(Math.random() * MISS_MESSAGES.length)];
@@ -230,8 +229,8 @@
         missDialog.showModal();
         
         clearFirst10PickedGreenPolygons();
-        //updateStats();
       }
+      missToleranceHandled = false;
     }
 
     // Close the dialog without resetting the board.
