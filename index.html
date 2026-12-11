@@ -192,7 +192,7 @@
     let totalClicks = 0;
     let missToleranceHandled = true;
     let missCountNextLimit = 10;
-    totalRequired = triangles.filter(tri => tri.pickedColor === GREEN).length;
+    const totalRequired = triangles.filter(tri => tri.pickedColor === GREEN).length;
 
     // Build the SVG polygons
     triangles.forEach((tri) => {
@@ -215,7 +215,7 @@
     if (totalRequired===0) {
       missMessage.textContent = "Something went wrong with the discombobulator, is that you Dave?";
       missDialog.showModal(); 
-      return;   //exit the script early
+      //return;   //exit the script early
     }
 
     // Clear the first 10 picked polygons that are currently GREEN.
