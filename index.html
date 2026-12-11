@@ -158,6 +158,8 @@
 
       poly.dataset.pickedColor = tri.pickedColor;
       poly.dataset.picked = 'false';
+      poly.dataset.irow = tri.iRow;
+      poly.dataset.icol = tri.iCol;
 
       svg.appendChild(poly);
     });
@@ -176,6 +178,8 @@
           poly.setAttribute('fill', DEFAULT_COLOR);
           cleared++;
         }
+        missToleranceHandled = false;
+        updateStats();
       });
     }
 
@@ -212,20 +216,15 @@
       statsEl.innerHTML = `Unknown: ${unknown} &nbsp;&nbsp;&nbsp; Hit: ${hit} &nbsp;&nbsp;&nbsp; Miss: ${miss} &nbsp;&nbsp;&nbsp; Clicks: ${totalClicks}`;
 
       // If number of misses > 100 then reset the whole board
-      if (miss >= 100) {
+      if (miss >= 25 && !missToleranceHandled) {
+        // reset the whole board back to the start
         resetBoard();
-        // Refresh counts after clearing the picked green polygons.
         updateStats();
-
         missMessage.textContent = "100 misses clears the board, lets start again";
         missDialog.showModal();
-      }
-
-      // Handle the miss overtaking tolerance, without resetting the board.
-      if (miss % MAX_MISS_TOLERANCE === 0 && !missToleranceHandled) {
-        missToleranceHandled = true;
+      } else if (miss % MAX_MISS_TOLERANCE === 0 && !missToleranceHandled) {
+        // Misses overtakes tolerance, clear 10 greens
         clearFirst10PickedGreenPolygons();
-        // Refresh counts after clearing the picked green polygons.
         updateStats();
 
         const randomMsg = MISS_MESSAGES[Math.floor(Math.random() * MISS_MESSAGES.length)];
