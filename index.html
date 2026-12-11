@@ -13,7 +13,7 @@
       justify-content: center;
       min-height: 100vh;
       margin: 0;
-      background: linear-gradient(to bottom, #4b1429 0%, #521a31 100%);
+      background: linear-gradient(to bottom, #3b0a1e 0%, #521a31 100%);
       background-attachment: fixed;
       color: #f8fafc;
     }
@@ -162,7 +162,8 @@
     }
 
     //Build the matrix that will be known as Tridoku 31
-    colorTriangleByRowColumn(2, 2, GREEN);
+    colorTriangleByRow(GREEN, 2, "2,3,4,6,7,8,10,11,12,15,16,17,20,21,22");
+    /*colorTriangleByRowColumn(2, 2, GREEN);
     colorTriangleByRowColumn(3, 2, GREEN);
     colorTriangleByRowColumn(4, 2, GREEN);
     colorTriangleByRowColumn(6, 2, GREEN);
@@ -176,11 +177,13 @@
     colorTriangleByRowColumn(16, 2, GREEN);
     colorTriangleByRowColumn(17, 2, GREEN);
 
-    colorTriangleByRowColumn(19, 2, RED);
+
     colorTriangleByRowColumn(20, 2, GREEN);
     colorTriangleByRowColumn(21, 2, GREEN);
     colorTriangleByRowColumn(22, 2, GREEN);
-
+    */
+    colorTriangleByRowColumn(RED, 2, 19);
+    
     let totalClicks = 0;
     let missToleranceHandled = true;
     let missCountNextLimit = 10;
@@ -231,17 +234,26 @@
       updateStats();
     }
 
-    function colorTriangleByRowColumn(column, row, color) {
+    function colorTriangleByRowColumn(colour, row, column) {
       const matches = triangles.filter(
         tri => tri.iCol === column && tri.iRow === row
       );
-    
       if (matches.length !== 2) {
         throw new RangeError(`Expected two triangles at column ${column}, row ${row}`);
       }
-    
       matches.forEach(tri => {
         tri.pickedColor = color;
+      });
+    }
+
+    function colorTriangleByRow(color, row, columnString) {
+      const columns = new Set(
+        columnString.split(',').map(column => Number(column.trim()))
+      );
+      triangles.forEach(triangle => {
+        if (triangle.iRow === row && columns.has(triangle.iCol)) {
+          triangle.pickedColor = color;
+        }
       });
     }
 
