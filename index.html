@@ -221,8 +221,9 @@
         missDialog.showModal();
       }
 
-      // Handle exceeding the tolerance once, without resetting the board.
-      if (miss % MAX_MISS_TOLERANCE == 0) {
+      // Handle the miss overtaking tolerance, without resetting the board.
+      if (miss % MAX_MISS_TOLERANCE === 0 && !missToleranceHandled) {
+        missToleranceHandled = true;
         clearFirst10PickedGreenPolygons();
         // Refresh counts after clearing the picked green polygons.
         updateStats();
