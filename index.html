@@ -114,13 +114,14 @@
     const LGREEN = 'rgb(60, 180, 60)';
     const GREEN = 'rgb(40, 160, 40)';
     const BLUE = 'rgb(50, 170, 200)';
+    const RED = 'rgb(220, 20, 20)';
 
     // variables used in this module
     const MISS_COUNT_INCREASE = 5;
     const MISS_COUNT_BOARD_RESET = 25;
     const CLEAR_COUNT = 5;
-    const ROW_COUNT = 14;
-    const COL_COUNT = 4;
+    const ROW_COUNT = 13;
+    const COL_COUNT = 23;
     const ROW_HEIGHT = 10;
     const COL_WIDTH = 10;
     const BASE = 10;
@@ -133,7 +134,7 @@
       "Another round of " + MISS_COUNT_INCREASE + " misses, you lose some hits."
     ];
     
-    // Build the same 14-row by 3-column triangular board.
+    // Build the game board, set them all to blue
     const triangles = [];
     for (let row = 0; row < ROW_COUNT; row++) {
       for (let col = 0; col < COL_COUNT; col++) {
@@ -153,12 +154,32 @@
             [x, y + ROW_HEIGHT],
             [x + COL_WIDTH, y + ROW_HEIGHT]
           ],
-          pickedColor: GREEN,
+          pickedColor: BLUE,
           iRow: row + 1,
           iCol: col + 1
         });
       }
     }
+
+    //Build the matrix that will be known as Tridoku 31
+    colorTriangleByRowColumn(2, 2, GREEN);
+    colorTriangleByRowColumn(3, 2, GREEN);
+    colorTriangleByRowColumn(4, 2, GREEN);
+    colorTriangleByRowColumn(6, 2, GREEN);
+    colorTriangleByRowColumn(7, 2, GREEN);
+    colorTriangleByRowColumn(8, 2, GREEN);
+    colorTriangleByRowColumn(10, 2, GREEN);
+    colorTriangleByRowColumn(11, 2, GREEN);
+    colorTriangleByRowColumn(12, 2, GREEN);
+
+    colorTriangleByRowColumn(15, 2, GREEN);
+    colorTriangleByRowColumn(16, 2, GREEN);
+    colorTriangleByRowColumn(17, 2, GREEN);
+
+    colorTriangleByRowColumn(19, 2, RED);
+    colorTriangleByRowColumn(20, 2, GREEN);
+    colorTriangleByRowColumn(21, 2, GREEN);
+    colorTriangleByRowColumn(22, 2, GREEN);
 
     let totalClicks = 0;
     let missToleranceHandled = true;
@@ -208,6 +229,20 @@
       totalClicks = 0;
       missToleranceHandled = true;
       updateStats();
+    }
+
+    function colorTriangleByRowColumn(column, row, color) {
+      const matches = triangles.filter(
+        tri => tri.iCol === column && tri.iRow === row
+      );
+    
+      if (matches.length !== 2) {
+        throw new RangeError(`Expected two triangles at column ${column}, row ${row}`);
+      }
+    
+      matches.forEach(tri => {
+        tri.pickedColor = color;
+      });
     }
 
     // Recalculate counts and check miss tolerance
