@@ -178,7 +178,7 @@
           poly.setAttribute('fill', DEFAULT_COLOR);
           cleared++;
         }
-        missToleranceHandled = false;
+        missToleranceHandled = true;
         updateStats();
       });
     }
@@ -190,7 +190,7 @@
         poly.dataset.picked = 'false';
       });
       totalClicks = 0;
-      missToleranceHandled = false;
+      missToleranceHandled = true;
       updateStats();
     }
 
@@ -218,18 +218,19 @@
       // If number of misses > 100 then reset the whole board
       if (miss >= 25 && !missToleranceHandled) {
         // reset the whole board back to the start
-        resetBoard();
-        updateStats();
         missMessage.textContent = "100 misses clears the board, lets start again";
         missDialog.showModal();
+        
+        resetBoard();
+        //updateStats();
       } else if (miss % MAX_MISS_TOLERANCE === 0 && !missToleranceHandled) {
         // Misses overtakes tolerance, clear 10 greens
-        clearFirst10PickedGreenPolygons();
-        updateStats();
-
         const randomMsg = MISS_MESSAGES[Math.floor(Math.random() * MISS_MESSAGES.length)];
         missMessage.textContent = randomMsg;
         missDialog.showModal();
+        
+        clearFirst10PickedGreenPolygons();
+        //updateStats();
       }
     }
 
