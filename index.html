@@ -92,7 +92,7 @@
 <body>
 
   <h1 class="title-banner">Tridoku #31 - Triangle Mesh</h1>
-  <svg id="mesh" viewBox="0 0 300 200"></svg>
+  <svg id="mesh" viewBox="0 0 360 220"></svg>
   <div id="stats"></div>
 
   <!-- Penalty / Tolerance Dialog -->
@@ -118,21 +118,21 @@
     const GOLD = 'rgb(240, 190, 10)';
 
     // variables used in this module
-    const MISS_COUNT_INCREASE = 5;
-    const MISS_COUNT_BOARD_RESET = 25;
-    const CLEAR_COUNT = 5;
+    const MISS_COUNT_INCREASE = 2;
+    const MISS_COUNT_BOARD_RESET = 15;
+    const CLEAR_COUNT = 8;
     const ROW_COUNT = 13;
     const COL_COUNT = 23;
-    const ROW_HEIGHT = 10;
-    const COL_WIDTH = 10;
+    const ROW_HEIGHT = 15;
+    const COL_WIDTH = 15;
     const BASE = 10;
 
     // Random messages shown when misses exceed tolerance
     const MISS_MESSAGES = [
-      "Another milestone for misses, some hits will be reclaimed.",
-      "Miss count grows, hit count slows!",
-      "Beware the misses, hits will disappear.",
-      "Another round of " + MISS_COUNT_INCREASE + " misses, you lose some hits."
+      "OMG you missed everything, some hits will be reclaimed.",
+      "OMG whats happening?  More reds!!",
+      "OMG this isnt going to plan is it.",
+      "OMG be carefull, you may end up having to restart."
     ];
     
     // Build the game board, set them all to blue
@@ -274,7 +274,7 @@
           unknown++;
         } else if (poly.dataset.pickedColor === GREEN) {
           hit++;
-        } else if (poly.dataset.pickedColor === LGREEN) {
+        } else if (poly.dataset.pickedColor === GOLD) {
           hit++;
         } else if (poly.dataset.pickedColor === RED) {
           omg++;
