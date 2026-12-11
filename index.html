@@ -130,7 +130,7 @@
     // Random messages shown when misses exceed tolerance
     const MISS_MESSAGES = [
       "OMG you missed everything, some hits will be reclaimed.",
-      "OMG whats happening?  More reds!!",
+      "OMG whats happening?  So many reds!!",
       "OMG this isnt going to plan is it.",
       "OMG be carefull, you may end up having to restart."
     ];
@@ -211,11 +211,7 @@
     });
 
     //see how many greens we have
-    svg.querySelectorAll('polygon').forEach((poly) => {
-      if (poly.getAttribute('fill') === GREEN) {
-        totalRequired++;
-      }
-    });
+    const totalRequired = triangles.filter(tri => tri.pickedColor === GREEN).length;
     if (totalRequired===0) {
       missMessage.textContent = "Something went wrong with the discombobulator, is that you Dave?";
       missDialog.showModal(); 
