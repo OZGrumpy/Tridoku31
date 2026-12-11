@@ -116,7 +116,7 @@
     const BLUE = 'rgb(50, 170, 200)';
 
     // Configurable tolerance: triggers when miss count goes OVER this number
-    const MISS_COUNT_HIT_RECLAIM = 5;
+    const MISS_COUNT_INCREASE = 5;
     const MISS_COUNT_BOARD_RESET = 25;
     
     // Random messages shown when misses exceed tolerance
@@ -131,7 +131,7 @@
     // Build the same 14-row by 3-column triangular board.
     const triangles = [];
     for (let y = 10; y <= 140; y += 10) {
-      for (let x = 10; x <= 30; x += 10) {
+      for (let x = 10; x <= 40; x += 10) {
         triangles.push({
           points: [[x, y], [x + 10, y], [x, y + 10]],
           pickedColor: BLUE,
@@ -149,6 +149,7 @@
 
     let totalClicks = 0;
     let missToleranceHandled = true;
+    let missCountNextLimit = 10;
 
     // Build the SVG polygons
     triangles.forEach((tri) => {
@@ -220,15 +221,16 @@
       // If number of misses > $(missCountBoardReset) then reset the whole board
       if (miss >= MISS_COUNT_BOARD_RESET && !missToleranceHandled) {
         // reset the whole board back to the start
-        missMessage.textContent = "$(MISS_COUNT_BOARD_RESET) misses achieved, board cleared, lets start again";
+        missMessage.textContent = "Total of " + MISS_COUNT_BOARD_RESET + " misses, board cleared, lets start again";
         missDialog.showModal();
         resetBoard();
-      } else if (miss % MISS_COUNT_HIT_RECLAIM === 0 && !missToleranceHandled) {
+      } else if (miss === missCountNextLimit && !missToleranceHandled) {
         // Misses overtakes tolerance, clear 10 greens
         const randomMsg = MISS_MESSAGES[Math.floor(Math.random() * MISS_MESSAGES.length)];
         missMessage.textContent = randomMsg;
         missDialog.showModal();
         clearFirst10PickedGreenPolygons();
+        missCountNextlimit += MISS_COUNT_INCREASE;
       }
       missToleranceHandled = false;
     }
@@ -251,7 +253,7 @@
         const isPicked = poly.dataset.picked === 'true';
 
         totalClicks++;
-
+        // check to see if this is already picked. Yes=clear, No=colour it
         if (isPicked) {
           poly.setAttribute('fill', DEFAULT_COLOR);
           poly.dataset.picked = 'false';
@@ -259,7 +261,7 @@
           poly.setAttribute('fill', poly.dataset.pickedColor);
           poly.dataset.picked = 'true';
         }
-
+        //update the stats
         updateStats();
       }
     });
