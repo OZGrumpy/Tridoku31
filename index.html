@@ -130,10 +130,10 @@
 
     // Random messages shown when misses exceed tolerance
     const MISS_MESSAGES = [
-      "OMG you missed everything, some hits will be reclaimed.",
+      "OMG - red ones! Some hits will be reclaimed.",
       "OMG whats happening?  So many reds!!",
       "OMG this isnt going to plan is it.",
-      "OMG be carefull, you may end up having to restart."
+      "OMG be careful, you may end up having to restart."
     ];
     
     // Build the game board, set them all to blue
@@ -212,14 +212,13 @@
     });
 
     //see how many greens we have
-    
     if (totalRequired===0) {
       missMessage.textContent = "Something went wrong with the discombobulator, is that you Dave?";
       missDialog.showModal(); 
       //return;   //exit the script early
     }
 
-    // Clear the first 10 picked polygons that are currently GREEN.
+    // Clear 10 picked polygons that are currently GREEN.
     function clearFirst10PickedGreenPolygons() {
       let cleared = 0;
 
@@ -302,7 +301,7 @@
       }
 
       if (reveal === 8 && hit === totalRequired) {
-        missMessage.textContent = "Good work young meshinator, checker time..";
+        missMessage.textContent = "Good work young meshinator, I will now adjust the digits for your use.  Interpret the result and take your NFC reader to get the final coordinates.";
         missDialog.showModal();
         const checkerCells = [
           [4, 3], [3, 15], [4, 15], [5, 15],
@@ -323,7 +322,7 @@
       // If number of misses > $(missCountBoardReset) then reset the whole board
       if (omg >= MISS_COUNT_BOARD_RESET && !missToleranceHandled) {
         // reset the whole board back to the start
-        missMessage.textContent = "Total of " + MISS_COUNT_BOARD_RESET + " OMG's, board cleared, lets start again";
+        missMessage.textContent = MISS_COUNT_BOARD_RESET + " is too many OMG's. I will clear the board so you can start again. Hint - Try not to find red ones.";
         missDialog.showModal();
         resetBoard();
       } else if (omg === missCountNextLimit && !missToleranceHandled) {
