@@ -13,7 +13,7 @@
       justify-content: center;
       min-height: 100vh;
       margin: 0;
-      background: linear-gradient(to bottom, #3b0a1e 0%, #421022 100%);
+      background: linear-gradient(to bottom, #4b1429 0%, #521a31 100%);
       background-attachment: fixed;
       color: #f8fafc;
     }
@@ -109,14 +109,6 @@
     const dialogOkBtn = document.getElementById('dialogOkBtn');
     const svgNS = svg.namespaceURI;
 
-    // Random messages shown when misses exceed tolerance
-    const MISS_MESSAGES = [
-      "Another milestone for misses, some hits will be reclaimed.",
-      "Miss count grows, hit count slows!",
-      "Beware the misses, hits will disappear.",
-      "Another round of " + MISS_COUNT_INCREASE + " misses, you lose some hits."
-    ];
-
     // Color definitions
     const DEFAULT_COLOR = 'rgb(255, 255, 255)';
     const LGREEN = 'rgb(60, 180, 60)';
@@ -132,6 +124,14 @@
     const ROW_HEIGHT = 10;
     const COL_WIDTH = 10;
     const BASE = 10;
+
+    // Random messages shown when misses exceed tolerance
+    const MISS_MESSAGES = [
+      "Another milestone for misses, some hits will be reclaimed.",
+      "Miss count grows, hit count slows!",
+      "Beware the misses, hits will disappear.",
+      "Another round of " + MISS_COUNT_INCREASE + " misses, you lose some hits."
+    ];
     
     // Build the same 14-row by 3-column triangular board.
     const triangles = [];
