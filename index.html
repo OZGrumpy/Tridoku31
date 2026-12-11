@@ -108,23 +108,25 @@
     const missMessage = document.getElementById('missMessage');
     const dialogOkBtn = document.getElementById('dialogOkBtn');
     const svgNS = svg.namespaceURI;
-
-    // Configurable tolerance: triggers when miss count goes OVER this number
-    const MAX_MISS_TOLERANCE = 10;
-
-    // Random messages shown when misses exceed tolerance
-    const MISS_MESSAGES = [
-      "Too many misses! Back to the drawing board.",
-      "Oops, you strayed off course. Resetting the grid!",
-      "Not quite! Have another go from the start.",
-      "Bad luck! Lets start again shall we."
-    ];
-
+    
     // Color definitions
     const DEFAULT_COLOR = 'rgb(255, 255, 255)';
     const LGREEN = 'rgb(60, 180, 60)';
     const GREEN = 'rgb(40, 160, 40)';
     const BLUE = 'rgb(50, 170, 200)';
+
+    // Configurable tolerance: triggers when miss count goes OVER this number
+    const MISS_COUNT_HIT_RECLAIM = 5;
+    const MISS_COUNT_BOARD_RESET = 25;
+    
+    // Random messages shown when misses exceed tolerance
+    const MISS_MESSAGES = [
+      "Another milestone for misses, some hits will be reclaimed.",
+      "Miss count grows, hit count slows!",
+      "Beware the misses, hits will disappear.",
+      "Another round of " + MISS_COUNT_HIT_RECLAIM + " misses, you lose some hits."
+    ];
+
 
     // Build the same 14-row by 3-column triangular board.
     const triangles = [];
@@ -215,19 +217,17 @@
 
       statsEl.innerHTML = `Unknown: ${unknown} &nbsp;&nbsp;&nbsp; Hit: ${hit} &nbsp;&nbsp;&nbsp; Miss: ${miss} &nbsp;&nbsp;&nbsp; Clicks: ${totalClicks}`;
 
-      // If number of misses > 100 then reset the whole board
-      if (miss >= 25 && !missToleranceHandled) {
+      // If number of misses > $(missCountBoardReset) then reset the whole board
+      if (miss >= MISS_COUNT_BOARD_RESET && !missToleranceHandled) {
         // reset the whole board back to the start
-        missMessage.textContent = "100 misses clears the board, lets start again";
+        missMessage.textContent = "$(MISS_COUNT_BOARD_RESET) misses achieved, board cleared, lets start again";
         missDialog.showModal();
-        
         resetBoard();
-      } else if (miss % MAX_MISS_TOLERANCE === 0 && !missToleranceHandled) {
+      } else if (miss % MISS_COUNT_HIT_RECLAIM === 0 && !missToleranceHandled) {
         // Misses overtakes tolerance, clear 10 greens
         const randomMsg = MISS_MESSAGES[Math.floor(Math.random() * MISS_MESSAGES.length)];
         missMessage.textContent = randomMsg;
         missDialog.showModal();
-        
         clearFirst10PickedGreenPolygons();
       }
       missToleranceHandled = false;
