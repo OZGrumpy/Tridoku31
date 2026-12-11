@@ -192,7 +192,7 @@
     let totalClicks = 0;
     let missToleranceHandled = true;
     let missCountNextLimit = 10;
-    let totalRequired = 0;
+    totalRequired = triangles.filter(tri => tri.pickedColor === GREEN).length;
 
     // Build the SVG polygons
     triangles.forEach((tri) => {
@@ -211,7 +211,7 @@
     });
 
     //see how many greens we have
-    const totalRequired = triangles.filter(tri => tri.pickedColor === GREEN).length;
+    
     if (totalRequired===0) {
       missMessage.textContent = "Something went wrong with the discombobulator, is that you Dave?";
       missDialog.showModal(); 
