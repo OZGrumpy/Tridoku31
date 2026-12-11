@@ -108,17 +108,7 @@
     const missMessage = document.getElementById('missMessage');
     const dialogOkBtn = document.getElementById('dialogOkBtn');
     const svgNS = svg.namespaceURI;
-    
-    // Color definitions
-    const DEFAULT_COLOR = 'rgb(255, 255, 255)';
-    const LGREEN = 'rgb(60, 180, 60)';
-    const GREEN = 'rgb(40, 160, 40)';
-    const BLUE = 'rgb(50, 170, 200)';
 
-    // Configurable tolerance: triggers when miss count goes OVER this number
-    const MISS_COUNT_INCREASE = 5;
-    const MISS_COUNT_BOARD_RESET = 25;
-    
     // Random messages shown when misses exceed tolerance
     const MISS_MESSAGES = [
       "Another milestone for misses, some hits will be reclaimed.",
@@ -127,22 +117,45 @@
       "Another round of " + MISS_COUNT_INCREASE + " misses, you lose some hits."
     ];
 
+    // Color definitions
+    const DEFAULT_COLOR = 'rgb(255, 255, 255)';
+    const LGREEN = 'rgb(60, 180, 60)';
+    const GREEN = 'rgb(40, 160, 40)';
+    const BLUE = 'rgb(50, 170, 200)';
 
+    // variables used in this module
+    const MISS_COUNT_INCREASE = 5;
+    const MISS_COUNT_BOARD_RESET = 25;
+    const CLEAR_COUNT = 5;
+    const ROW_COUNT = 14;
+    const COL_COUNT = 4;
+    const ROW_HEIGHT = 10;
+    const COL_WIDTH = 10;
+    const BASE = 10;
+    
     // Build the same 14-row by 3-column triangular board.
     const triangles = [];
-    for (let y = 10; y <= 140; y += 10) {
-      for (let x = 10; x <= 40; x += 10) {
+    for (let row = 0; row < ROW_COUNT; row++) {
+      for (let col = 0; col < COL_COUNT; col++) {
+        const x = BASE + col * COL_WIDTH;
+        const y = BASE + row * ROW_HEIGHT;
+    
         triangles.push({
-          points: [[x, y], [x + 10, y], [x, y + 10]],
+          points: [[x, y], [x + COL_WIDTH, y], [x, y + ROW_HEIGHT]],
           pickedColor: BLUE,
-          iRow: y/10,
-          iCol: x/10
+          iRow: row + 1,
+          iCol: col + 1
         });
+    
         triangles.push({
-          points: [[x + 10, y], [x, y + 10], [x + 10, y + 10]],
+          points: [
+            [x + COL_WIDTH, y],
+            [x, y + ROW_HEIGHT],
+            [x + COL_WIDTH, y + ROW_HEIGHT]
+          ],
           pickedColor: GREEN,
-          iRow: y/10,
-          iCol: x/10
+          iRow: row + 1,
+          iCol: col + 1
         });
       }
     }
@@ -173,7 +186,7 @@
 
       svg.querySelectorAll('polygon').forEach((poly) => {
         if (
-          cleared < 10 &&
+          cleared < CLEAR_COUNT &&
           poly.dataset.picked === 'true' &&
           poly.getAttribute('fill') === GREEN
         ) {
@@ -230,7 +243,7 @@
         missMessage.textContent = randomMsg;
         missDialog.showModal();
         clearFirst10PickedGreenPolygons();
-        missCountNextlimit += MISS_COUNT_INCREASE;
+        missCountNextLimit += MISS_COUNT_INCREASE;
       }
       missToleranceHandled = false;
     }
