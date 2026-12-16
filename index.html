@@ -120,7 +120,7 @@
 
     // variables used in this module
     const MISS_COUNT_INCREASE = 2;
-    const MISS_COUNT_BOARD_RESET = 15;
+    const MISS_COUNT_BOARD_RESET = 12;
     const CLEAR_COUNT = 8;
     const ROW_COUNT = 13;
     const COL_COUNT = 23;
@@ -301,7 +301,7 @@
       }
 
       if (reveal === 8 && hit === totalRequired) {
-        missMessage.textContent = "Good work young meshinator, I will now adjust the digits for your use.  Interpret the result and take your NFC reader to get the final coordinates.";
+        missMessage.textContent = "Congratulations young meshinator, you have completed the task. I will now adjust the grid to reveal the digits required for this stage of the puzzle.  Interpret the result and take your NFC reader to get the final coordinates.";
         missDialog.showModal();
         const checkerCells = [
           [4, 3], [3, 15], [4, 15], [5, 15],
